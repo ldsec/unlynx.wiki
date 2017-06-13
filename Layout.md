@@ -8,8 +8,6 @@ UnLynx is divided in different folders that organize source code by categories. 
     ├── app                  # App files to allow the deployment of UnLynx
         ├── default                 
     ├── lib                  # Tools and utilities for protocols, services and apps
-        ├──  i2b2
-        ├──  /*/
     ├── protocols            # Contains all the building blocks
     ├── services             # Contains services (aggregation of building blocks)
         ├──  default
