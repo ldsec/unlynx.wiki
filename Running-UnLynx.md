@@ -73,8 +73,13 @@ scp $GOPATH/github.com/lca1/unlynx/app/default/unlynx_test_data.txt .
 > NOTE.
 > 
 >    -d = debug level; 
+> 
 >    -f = group definition file; 
+> 
 >    -s = select attributes; 
+> 
 >    -w = where attributes + values; 
+> 
 >    -p = query predicate; 
+> 
 >    -g = group by attributes
