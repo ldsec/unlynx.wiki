@@ -30,8 +30,9 @@ If `TIME` is enabled you can check the time measurements for the computation by 
 To ease out the task of parsing the time measurements you can simply run `github.com/lca1/unlynx/simul/test_data/time_data/parse_time_data_test.go` after setting up the constants `filename_read`, `filename_write`, `filename_toml`.
 
 ### Localhost
-```
+
 1. Execute inside simul/ : 
+```
      ./simul -platform localhost [-debug 1] runfiles/xxxxx.toml
 ```
 
