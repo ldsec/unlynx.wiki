@@ -40,11 +40,11 @@ go build
 Each application defines a set of APIs and deployment steps to install UnLynx in multiple conodes. This can either be done locally (for testing purposes) by simply executing `test.sh`, or **in any other set of machines**, if they are able to communicate among each other.
 
 **1.** Depending on the architecture of the linux servers being used (default is amd64) execute:
-```
+```bash
 ./compileLinux.sh
 ```
 **2.** Copy the executable and example data files to each server
-```
+```bash
 scp $GOPATH/github.com/lca1/unlynx/app/default/unlynx .
 scp $GOPATH/github.com/lca1/unlynx/app/default/unlynx_test_data.txt .
 ```
@@ -53,7 +53,7 @@ scp $GOPATH/github.com/lca1/unlynx/app/default/unlynx_test_data.txt .
 >      github.com/lca1/unlynx/services/data/handle_data_test.go
 
 **3.** For each server run a "server setup" and follow the installation guide
-```
+```bash
 ./unlynx server setup
 ```
 
@@ -62,11 +62,11 @@ scp $GOPATH/github.com/lca1/unlynx/app/default/unlynx_test_data.txt .
    created during each setup.
 
 **5.** Start each UnLynx conode
-```
+```bash
 ./unlynx server -c private.toml
 ```
 **6.** Run a query, for example:
-```
+```bash
 ./unlynx -d 1 -f group.toml -s "{s0, s1}" -w "{w0, 1, w1, 1}" -p "(v0 == v1 && v2 == v3)" -g "{g0, g1, g2}"
 ```
 ```
