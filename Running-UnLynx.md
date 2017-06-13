@@ -68,12 +68,13 @@ scp $GOPATH/github.com/lca1/unlynx/app/default/unlynx_test_data.txt [DEST]
 ```
 ./unlynx -d [debug-level] -f group.toml -s "{s0, s1}" -w "{w0, 1, w1, 1}" -p "(v0 == v1 && v2 == v3)" -g "{g0, g1, g2}"
 ```
-> Note. 
 
-    -s = select attributes
+`Note. `
 
-    -w = where attributes + values
+    `-s = select attributes`
 
-    -p = query predicate
+    `-w = where attributes + values`
 
-    -g = group by attributes
+    `-p = query predicate`
+
+    `-g = group by attributes`
