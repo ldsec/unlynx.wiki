@@ -69,7 +69,9 @@ _Note._ To generate random data just have a look at: `github.com/lca1/unlynx/ser
 ./unlynx -d 1 -f group.toml -s "{s0, s1}" -w "{w0, 1, w1, 1}" -p "(v0 == v1 && v2 == v3)" -g "{g0, g1, g2}"
 ```
 _Note._ 
-*-s = select attributes; 
-*-w = where attributes + values; 
-*-p = query predicate; 
-*-g = group by attributes
+
+
+   * -s = select attributes; 
+   * -w = where attributes + values; 
+   * -p = query predicate; 
+   * -g = group by attributes
