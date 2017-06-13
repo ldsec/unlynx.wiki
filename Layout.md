@@ -21,7 +21,7 @@ UnLynx is divided in different folders that organize source code by categories. 
     ├── LICENSE
     └── README.md
 
-> Check each of our services (`github.com/LCA1/UnLynx/services/default` and `github.com/LCA1/UnLynx/services/i2b2`) for more details.
+Check each of our services (`github.com/LCA1/UnLynx/services/default` and `github.com/LCA1/UnLynx/services/i2b2`) for more details.
 
 ### Default
 
