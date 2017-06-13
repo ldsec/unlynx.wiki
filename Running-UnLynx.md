@@ -49,9 +49,7 @@ Each application defines a set of APIs and deployment steps to install UnLynx in
 scp $GOPATH/github.com/lca1/unlynx/app/default/unlynx [DEST]
 scp $GOPATH/github.com/lca1/unlynx/app/default/unlynx_test_data.txt [DEST]
 ```
-Note. To generate random data just have a look at:
-
-        github.com/lca1/unlynx/services/data/handle_data_test.go
+_Note._ To generate random data just have a look at: github.com/lca1/unlynx/services/data/handle_data_test.go
 
 **3.** For each server run a "server setup" and follow the installation guide
 ```
@@ -70,8 +68,4 @@ Note. To generate random data just have a look at:
 ```
 ./unlynx -d [debug-level] -f group.toml -s "{s0, s1}" -w "{w0, 1, w1, 1}" -p "(v0 == v1 && v2 == v3)" -g "{g0, g1, g2}"
 ```
-Note.
-     -s = select attributes
-     -w = where attributes + values
-     -p = query predicate
-     -g = group by attributes
+_Note._ -s = select attributes; -w = where attributes + values; -p = query predicate; -g = group by attributes
