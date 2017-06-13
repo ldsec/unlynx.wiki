@@ -49,9 +49,9 @@ Each application defines a set of APIs and deployment steps to install UnLynx in
 scp $GOPATH/github.com/lca1/unlynx/app/default/unlynx [DEST]
 scp $GOPATH/github.com/lca1/unlynx/app/default/unlynx_test_data.txt [DEST]
 ```
-_Note._
-    _To generate random data just have a look at: _
-        _github.com/lca1/unlynx/services/data/handle_data_test.go_
+Note. To generate random data just have a look at:
+
+        github.com/lca1/unlynx/services/data/handle_data_test.go
 
 **3.** For each server run a "server setup" and follow the installation guide
 ```
