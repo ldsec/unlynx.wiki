@@ -31,47 +31,47 @@ To ease out the task of parsing the time measurements you can simply run `github
 
 ### Localhost
 
-1. Execute inside simul/ : 
+**1.** Execute inside simul/ : 
 ```
-     ./simul -platform localhost [-debug 1] runfiles/xxxxx.toml
+./simul -platform localhost [-debug 1] runfiles/xxxxx.toml
 ```
 
 ### Applications
 
 Each application defines a set of APIs and deployment steps to install UnLynx in multiple conodes. This can either be done locally (for testing purposes) by simply executing `test.sh`, or **in any other set of machines**, if they are able to communicate among each other.
 
-1. Depending on the architecture of the linux servers being used execute:
+**1.** Depending on the architecture of the linux servers being used execute:
 ```
-    ./compileLinux.sh (default is amd64)
+./compileLinux.sh (default is amd64)
 ```
-2. Copy the executable and example data files to each server
+**2.** Copy the executable and example data files to each server
 ```
-    scp $GOPATH/github.com/lca1/unlynx/app/default/unlynx [DEST]
-    scp $GOPATH/github.com/lca1/unlynx/app/default/unlynx_test_data.txt [DEST]
+scp $GOPATH/github.com/lca1/unlynx/app/default/unlynx [DEST]
+scp $GOPATH/github.com/lca1/unlynx/app/default/unlynx_test_data.txt [DEST]
 ```
 Note. 
     To generate random data just have a look at: 
        github.com/lca1/unlynx/services/data/handle_data_test.go
 
-3. For each server run a "server setup" and follow the installation guide
-    - ./unlynx server setup
+**3.** For each server run a "server setup" and follow the installation guide
+```
+./unlynx server setup
+```
 
-4. Create in your client machine (the one that will act as your client) 
+**4.** Create in your client machine (the one that will act as your client) 
    a group.toml and append the content of all the public.toml files 
    created during each setup.
 
-5. Start each UnLynx conode
-    - ./unlynx server -c private.toml
-
-6. Run a query, for example:
-    - ./unlynx -d [debug-level] -f group.toml -s "{s0, s1}" 
-        -w "{w0, 1, w1, 1}" -p "(v0 == v1 && v2 == v3)" -g "{g0, g1, g2}"
-
+**5.** Start each UnLynx conode
+```
+./unlynx server -c private.toml
+```
+**6.** Run a query, for example:
+```
+./unlynx -d [debug-level] -f group.toml -s "{s0, s1}" -w "{w0, 1, w1, 1}" -p "(v0 == v1 && v2 == v3)" -g "{g0, g1, g2}"
+```
 Note. 
     -s = select attributes
     -w = where attributes + values
     -p = query predicate
     -g = group by attributes
-
-
-```
