@@ -69,7 +69,7 @@ scp $GOPATH/github.com/lca1/unlynx/app/default/unlynx_test_data.txt .
 ```bash
 ./unlynx -d 1 -f group.toml -s "{s0, s1}" -w "{w0, 1, w1, 1}" -p "(v0 == v1 && v2 == v3)" -g "{g0, g1, g2}"
 ```
-Each flag:
+What each flag stands for:
 * `-d` = debug level; 
 * `-f` = group definition file; 
 * `-s` = select attributes; 
