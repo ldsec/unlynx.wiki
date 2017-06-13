@@ -70,8 +70,12 @@ _Note._
 ```
 ./unlynx -d [debug-level] -f group.toml -s "{s0, s1}" -w "{w0, 1, w1, 1}" -p "(v0 == v1 && v2 == v3)" -g "{g0, g1, g2}"
 ```
-_Note._
-     _-s = select attributes_
-     _-w = where attributes + values_
-     _-p = query predicate_
-     _-g = group by attributes_
+Note.
+
+     -s = select attributes
+
+     -w = where attributes + values
+
+     -p = query predicate
+
+     -g = group by attributes
