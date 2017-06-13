@@ -36,7 +36,7 @@ To ease out the task of parsing the time measurements you can simply run `github
 ./simul -platform localhost [-debug 1] runfiles/xxxxx.toml
 ```
 
-### Applications
+## Applications
 
 Each application defines a set of APIs and deployment steps to install UnLynx in multiple conodes. This can either be done locally (for testing purposes) by simply executing `test.sh`, or **in any other set of machines**, if they are able to communicate among each other.
 
