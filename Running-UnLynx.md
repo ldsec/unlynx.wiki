@@ -33,21 +33,21 @@ To ease out the task of parsing the time measurements you can simply run `github
 
 **1.** Execute inside simul/ : 
 ```
-./simul -platform localhost [-debug 1] runfiles/xxxxx.toml
+./simul -platform localhost -debug 1 runfiles/unlynx.toml
 ```
 
 ## Applications
 
 Each application defines a set of APIs and deployment steps to install UnLynx in multiple conodes. This can either be done locally (for testing purposes) by simply executing `test.sh`, or **in any other set of machines**, if they are able to communicate among each other.
 
-**1.** Depending on the architecture of the linux servers being used execute:
+**1.** Depending on the architecture of the linux servers being used (default is amd64) execute:
 ```
-./compileLinux.sh (default is amd64)
+./compileLinux.sh
 ```
 **2.** Copy the executable and example data files to each server
 ```
-scp $GOPATH/github.com/lca1/unlynx/app/default/unlynx [DEST]
-scp $GOPATH/github.com/lca1/unlynx/app/default/unlynx_test_data.txt [DEST]
+scp $GOPATH/github.com/lca1/unlynx/app/default/unlynx .
+scp $GOPATH/github.com/lca1/unlynx/app/default/unlynx_test_data.txt .
 ```
 _Note._ To generate random data just have a look at: `github.com/lca1/unlynx/services/data/handle_data_test.go`
 
@@ -66,6 +66,10 @@ _Note._ To generate random data just have a look at: `github.com/lca1/unlynx/ser
 ```
 **6.** Run a query, for example:
 ```
-./unlynx -d [debug-level] -f group.toml -s "{s0, s1}" -w "{w0, 1, w1, 1}" -p "(v0 == v1 && v2 == v3)" -g "{g0, g1, g2}"
+./unlynx -d 1 -f group.toml -s "{s0, s1}" -w "{w0, 1, w1, 1}" -p "(v0 == v1 && v2 == v3)" -g "{g0, g1, g2}"
 ```
-_Note._ **-s** = select attributes; **-w** = where attributes + values; **-p** = query predicate; **-g** = group by attributes
+_Note._ 
+*-s = select attributes; 
+*-w = where attributes + values; 
+*-p = query predicate; 
+*-g = group by attributes
