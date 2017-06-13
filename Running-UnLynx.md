@@ -30,12 +30,11 @@ If `TIME` is enabled you can check the time measurements for the computation by 
 To ease out the task of parsing the time measurements you can simply run `github.com/lca1/unlynx/simul/test_data/time_data/parse_time_data_test.go` after setting up the constants `filename_read`, `filename_write`, `filename_toml`.
 
 ### Localhost
-
-**1.** Execute inside simul/ : 
+```bash
+cd $GOPATH/src/lca1/unlynx/simul
+go build		
+./simul runfiles/unlynx.toml
 ```
-./simul -platform localhost -debug 1 runfiles/unlynx.toml
-```
-
 ## Applications
 
 Each application defines a set of APIs and deployment steps to install UnLynx in multiple conodes. This can either be done locally (for testing purposes) by simply executing `test.sh`, or **in any other set of machines**, if they are able to communicate among each other.
