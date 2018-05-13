@@ -10,6 +10,7 @@ UnLynx can be split in different running instances. The _**protocols**_ specify 
 ## Protocols
 
 As told above, the protocols permit to modify encrypted data and enable a full query for the services describe below.
+
 Below the encrypted elements are called `ciphertexts`, and data providers `DP`
 For each different protocol a test is created (mostly for unit testing) that offers a small overview on how each block operates and ensures that the code executes as expected. Each instance can be directly run either by using an IDE ([IntelliJ IDEA](https://www.jetbrains.com/idea/)) or executing `go test`.
 
@@ -26,8 +27,8 @@ It takes as parameters:
 The protocol return the result in the channel `FeedbackChannel` (of the form `[]CipherText`)
 
 ### Collective aggregation
-The collective aggregation protocol permits the cothority to collectively aggregate the local results of all the servers.
-It uses the tree structure of the cothority. The root sends down an aggregation trigger message. The leafs respond with their local result and other nodes aggregate what they receive before forwarding the aggregation result up the tree until the root can produce the final result.
+The collective aggregation protocol permits the cothority to collectively aggregate the local results of a query of all the servers.
+It uses the tree structure of the cothority.  The root sends down an aggregation trigger message. The leafs respond with their local result and other nodes aggregate what they receive before forwarding the aggregation result up the tree until the root can produce the final result.
 
 It takes as parameters:
  * `GroupedData map[GroupingKey]FilteredResponse`: Data to regroup
@@ -39,10 +40,10 @@ You can note that there is to possible input for the data to aggregate. When run
 The protocol return the result in the channel `FeedbackChannel` (in the form of `map[GroupingKey]FilteredResponse`)
 
 ### Deterministic tagging
-The distributed deterministic tagging protocol permits to add a deterministic tag to a DP response.
-The El-Gamal encrypted DP responses should be encrypted by the collective public key of the cothority.
-In that case, each cothority server (node) can remove his El-Gamal secret contribution and homomorphically multiply the ciphertext to participate in the tag creation.
-This is done by creating a circuit between the servers. The DP response is sent through this circuit and each server applies its transformation on it and forwards it to the next node in the circuit until it comes back to the server who started the protocol.
+The distributed deterministic tagging protocol permits to add a deterministic tag to ciphertexts
+The El-Gamal encrypted elements should be encrypted by the collective public key of the cothority.
+In that case, each cothority server (node) can remove his secret contribution and homomorphically multiply the ciphertext to participate in the tag creation.
+This is done by creating a circuit between the servers. The data is sent through this circuit and each server applies its transformation on it and forwards it to the next node in the circuit until it comes back to the server who started the protocol.
 
 It takes as parameters:
  * `TargetOfSwitch []CipherText`: data from which to calculate and extract the tags.
@@ -54,7 +55,7 @@ The protocol return the result in the channel `FeedbackChannel` (in the form of 
 The key switching protocol permits to switch a ciphertext encrypted under a specific key by using an El-Gamal encryption (probabilistic) to a ciphertext encrypted under another key.
 The ciphertexts should be encrypted by the collective public key of the cothority.
 In that case, each cothority server (node) can remove his El-Gamal secret contribution and add a new secret contribution containing the new key. By doing that the ciphertext is never decrypted.
-This is done by creating a circuit between the servers. The ciphertext is sent through this circuit and each server applies its transformation on the ciphertext and forwards it to the next node in the circuit until it comes back to the server who started the protocol.
+This is done by creating a circuit between the servers. The data is sent through this circuit and each server applies its transformation on the ciphertext and forwards it to the next node in the circuit until it comes back to the server who started the protocol.
 
 It takes as parameters:
  * `TargetOfSwitch []CipherText`: The data on to perform the keyswitch
@@ -65,9 +66,9 @@ The protocol return the result in the channel `FeedbackChannel` (in the form of 
 
 ### Shuffling
 The shuffling protocol permits to rerandomize and shuffle a list of ciphertexts.
-The El-Gamal encrypted elements should be encrypted by the collective public key of the cothority.
-In that case, each cothority server (node) can  homomorphically rerandomize and shuffle the ciphertexts. This is done by creating a circuit between the servers.
-The ciphertexts are sent through this circuit and each server applies its transformation on it and forwards it to the next node in the circuit until it comes back to the server who started the protocol.
+The given data should be encrypted by the collective public key of the cothority.
+In that case, each cothority server (node) can homomorphically rerandomize and shuffle the ciphertexts. This is done by creating a circuit between the servers.
+The data is sent through this circuit and each server applies its transformation on it and forwards it to the next node in the circuit until it comes back to the server who started the protocol.
 
 It takes as parameters:
  * `TargetOfShuffle [][]CipherText`: The data that need to be shuffle
@@ -76,6 +77,9 @@ It takes as parameters:
 The protocol return the result in the channel `FeedbackChannel` (in the form of `[][]CipherText`)
 
 ## Services
+
+The default service work as described in this image :
+[Unlynx default service](/images/Unlynx_service.png)
 
 Similarly to the protocols, our service (call default) comes with a set of test functions that offer the possibility to run this secure sharing tool under specific testing scenarios. These can be carried out either by using and IDE or executing `go test`.
 
