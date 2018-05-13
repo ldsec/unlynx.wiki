@@ -11,7 +11,8 @@ UnLynx can be split in different running instances. The _**protocols**_ specify 
 
 As told above, the protocols permit to modify encrypted data and enable a full query for the services describe below.
 
-Below the encrypted elements are called `ciphertexts`, and data providers `DP`
+Below the encrypted elements are called `ciphertexts`
+
 For each different protocol a test is created (mostly for unit testing) that offers a small overview on how each block operates and ensures that the code executes as expected. Each instance can be directly run either by using an IDE ([IntelliJ IDEA](https://www.jetbrains.com/idea/)) or executing `go test`.
 
 ### Add/remove a server
