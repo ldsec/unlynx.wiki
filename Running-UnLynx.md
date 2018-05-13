@@ -79,7 +79,7 @@ The protocol return the result in the channel `FeedbackChannel` (in the form of 
 ## Services
 
 The default service work as described in this image :
-[Unlynx default service](https://postimg.cc/image/4868ad18n/)
+![Unlynx default service flow](https://s31.postimg.cc/5n7sz32bv/Unlynx_service.png)
 
 Similarly to the protocols, our service (call default) comes with a set of test functions that offer the possibility to run this secure sharing tool under specific testing scenarios. These can be carried out either by using and IDE or executing `go test`.
 
