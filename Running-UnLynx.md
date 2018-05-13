@@ -16,7 +16,7 @@ For each different protocol a test is created (mostly for unit testing) that off
 ### Add/remove a server
 `addrm_server_protocol.go` allows to remove/add a server contribution to the encryption of ciphertexts.
 Unlynx permits to add more servers to the collective aggregation. This protocol permit to do this reencryption.
-It takes into parameters:
+It takes as parameters:
  * `onet.TreeNodeInstance`: Servers of the collective authority
  * `TargetOfTransformation []CipherText`: the list of elements to adapt
  * `KeyToRm kyber.Scalar`: the added / removed server private key
@@ -29,11 +29,12 @@ The protocol return the result in the channel `FeedbackChannel` (of the form `[]
 The collective aggregation protocol permits the cothority to collectively aggregate the local results of all the servers.
 It uses the tree structure of the cothority. The root sends down an aggregation trigger message. The leafs respond with their local result and other nodes aggregate what they receive before forwarding the aggregation result up the tree until the root can produce the final result.
 
-It takes into parameters:
+It takes as parameters:
  * `GroupedData map[GroupingKey]FilteredResponse`: Data to regroup
  * `SimpleData []CipherText`: Data to regroup (simpler format)
  * `Proofs bool`: Set to true in order to calculate proofs of the protocol operations and publish them.
-You can note that there is to possible input for the data to aggregate. When running the protocol, put your data into of the two parameters, but not both (otherwise the protocol will throw an error).
+
+You can note that there is to possible input for the data to aggregate. When running the protocol, put your data as of the two parameters, but not both (otherwise the protocol will throw an error).
 
 The protocol return the result in the channel `FeedbackChannel` (in the form of `map[GroupingKey]FilteredResponse`)
 
@@ -43,7 +44,7 @@ The El-Gamal encrypted DP responses should be encrypted by the collective public
 In that case, each cothority server (node) can remove his El-Gamal secret contribution and homomorphically multiply the ciphertext to participate in the tag creation.
 This is done by creating a circuit between the servers. The DP response is sent through this circuit and each server applies its transformation on it and forwards it to the next node in the circuit until it comes back to the server who started the protocol.
 
-It takes into parameters:
+It takes as parameters:
  * `TargetOfSwitch []CipherText`: data from which to calculate and extract the tags.
  * `Proofs bool`: Set to true in order to calculate proofs of the protocol operations and publish them.
 
@@ -55,7 +56,7 @@ The ciphertexts should be encrypted by the collective public key of the cothorit
 In that case, each cothority server (node) can remove his El-Gamal secret contribution and add a new secret contribution containing the new key. By doing that the ciphertext is never decrypted.
 This is done by creating a circuit between the servers. The ciphertext is sent through this circuit and each server applies its transformation on the ciphertext and forwards it to the next node in the circuit until it comes back to the server who started the protocol.
 
-It takes into parameters:
+It takes as parameters:
  * `TargetOfSwitch []CipherText`: The data on to perform the keyswitch
  * `TargetPublicKey kyber.Point`: The public key of the querier
  * `Proofs bool`: Set to true in order to calculate proofs of the protocol operations and publish them.
@@ -68,7 +69,7 @@ The El-Gamal encrypted elements should be encrypted by the collective public key
 In that case, each cothority server (node) can  homomorphically rerandomize and shuffle the ciphertexts. This is done by creating a circuit between the servers.
 The ciphertexts are sent through this circuit and each server applies its transformation on it and forwards it to the next node in the circuit until it comes back to the server who started the protocol.
 
-It takes into parameters:
+It takes as parameters:
  * `TargetOfShuffle [][]CipherText`: The data that need to be shuffle
  * `Proofs bool`: Set to true in order to calculate proofs of the protocol operations and publish them.
 
