@@ -19,26 +19,25 @@ For each different protocol a test is created (mostly for unit testing) that off
 `addrm_server_protocol.go` allows to remove/add a server contribution to the encryption of ciphertexts.
 Unlynx permits to add more servers to the collective aggregation. This protocol permit to do this reencryption.
 It takes as parameters:
- * `onet.TreeNodeInstance`: Servers of the collective authority
- * `TargetOfTransformation []CipherText`: the list of elements to adapt
- * `KeyToRm kyber.Scalar`: the added / removed server private key
- * `Add bool`: Set to true to add, false to remove the server
- * `Proofs bool`: Set to true in order to calculate proofs of the protocol operations and publish them.
+ * `TargetOfTransformation : []CipherText`, the list of elements to adapt
+ * `KeyToRm : kyber.Scalar`, the added / removed server private key
+ * `Add : bool`, set to true to add, false to remove the server
+ * `Proofs : bool`, set to true in order to calculate proofs of the protocol operations and publish them.
 
-The protocol return the result in the channel `FeedbackChannel` (of the form `[]CipherText`)
+The protocol return the result in the channel `FeedbackChannel : []CipherText`
 
 ### Collective aggregation
 The collective aggregation protocol permits the cothority to collectively aggregate the local results of a query of all the servers.
 It uses the tree structure of the cothority.  The root sends down an aggregation trigger message. The leafs respond with their local result and other nodes aggregate what they receive before forwarding the aggregation result up the tree until the root can produce the final result.
 
 It takes as parameters:
- * `GroupedData map[GroupingKey]FilteredResponse`: Data to regroup
- * `SimpleData []CipherText`: Data to regroup (simpler format)
- * `Proofs bool`: Set to true in order to calculate proofs of the protocol operations and publish them.
+ * `GroupedData : map[GroupingKey]FilteredResponse`, data to regroup
+ * `SimpleData : []CipherText`, data to regroup (simpler format)
+ * `Proofs : bool`, set to true in order to calculate proofs of the protocol operations and publish them.
 
 You can note that there is to possible input for the data to aggregate. When running the protocol, put your data as of the two parameters, but not both (otherwise the protocol will throw an error).
 
-The protocol return the result in the channel `FeedbackChannel` (in the form of `map[GroupingKey]FilteredResponse`)
+The protocol return the result in the channel `FeedbackChannel : map[GroupingKey]FilteredResponse`
 
 ### Deterministic tagging
 The distributed deterministic tagging protocol permits to add a deterministic tag to ciphertexts
@@ -47,10 +46,10 @@ In that case, each cothority server (node) can remove his secret contribution an
 This is done by creating a circuit between the servers. The data is sent through this circuit and each server applies its transformation on it and forwards it to the next node in the circuit until it comes back to the server who started the protocol.
 
 It takes as parameters:
- * `TargetOfSwitch []CipherText`: data from which to calculate and extract the tags.
- * `Proofs bool`: Set to true in order to calculate proofs of the protocol operations and publish them.
+ * `TargetOfSwitch : []CipherText`, data from which to calculate and extract the tags.
+ * `Proofs : bool`, Set to true in order to calculate proofs of the protocol operations and publish them.
 
-The protocol return the result in the channel `FeedbackChannel` (in the form of `[]DeterministCipherText`)
+The protocol return the result in the channel `FeedbackChannel : []DeterministCipherText`
 
 ### Key switching
 The key switching protocol permits to switch a ciphertext encrypted under a specific key by using an El-Gamal encryption (probabilistic) to a ciphertext encrypted under another key.
@@ -59,11 +58,11 @@ In that case, each cothority server (node) can remove his El-Gamal secret contri
 This is done by creating a circuit between the servers. The data is sent through this circuit and each server applies its transformation on the ciphertext and forwards it to the next node in the circuit until it comes back to the server who started the protocol.
 
 It takes as parameters:
- * `TargetOfSwitch []CipherText`: The data on to perform the keyswitch
- * `TargetPublicKey kyber.Point`: The public key of the querier
- * `Proofs bool`: Set to true in order to calculate proofs of the protocol operations and publish them.
+ * `TargetOfSwitch : []CipherText`, data on which to perform the keyswitching
+ * `TargetPublicKey : kyber.Point`, public key of the querier
+ * `Proofs : bool`, set to true in order to calculate proofs of the protocol operations and publish them.
 
-The protocol return the result in the channel `FeedbackChannel` (in the form of `[]CipherText`)
+The protocol return the result in the channel `FeedbackChannel : []CipherText`
 
 ### Shuffling
 The shuffling protocol permits to rerandomize and shuffle a list of ciphertexts.
@@ -72,17 +71,19 @@ In that case, each cothority server (node) can homomorphically rerandomize and s
 The data is sent through this circuit and each server applies its transformation on it and forwards it to the next node in the circuit until it comes back to the server who started the protocol.
 
 It takes as parameters:
- * `TargetOfShuffle [][]CipherText`: The data that need to be shuffle
- * `Proofs bool`: Set to true in order to calculate proofs of the protocol operations and publish them.
+ * `TargetOfShuffle : [][]CipherText`, The data that need to be shuffle
+ * `Proofs : bool`, Set to true in order to calculate proofs of the protocol operations and publish them.
 
-The protocol return the result in the channel `FeedbackChannel` (in the form of `[][]CipherText`)
+The protocol return the result in the channel `FeedbackChannel : [][]CipherText`
 
 ## Services
 
 The default service work as described in this image :
 ![Unlynx default service flow](https://s31.postimg.cc/5n7sz32bv/Unlynx_service.png)
 
-The default service starts with a querier who wants to retrieve some aggregate information about sensitive data stored by multiple data providers (DPs). The query is sent to a chosen server that broadcasts it to the other servers in the collective authority (CA). Then, the servers broadcast the request to all DPs that respond with the requested  data in encrypted form. These data are securely and privately processed by the servers (throught the differents protocol describe above), before the query result is sent to the querier, who is then able decrypt the final result.
+The default service starts with a querier who wants to retrieve some aggregate information about sensitive data stored by multiple data providers (DPs).
+The query is sent to a chosen server that broadcasts it to the other servers in the collective authority (CA). Then, the servers broadcast the request to all DPs that respond with the requested data in encrypted form. 
+These data are securely and privately processed by the servers (throught the differents protocol describe above), before the query result is sent to the querier, who is then able decrypt the final result.
 
 Similarly to the protocols, our service (call default) comes with a set of test functions that offer the possibility to run this secure sharing tool under specific testing scenarios. These can be carried out either by using and IDE or executing `go test`.
 
