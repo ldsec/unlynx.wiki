@@ -78,8 +78,8 @@ The protocol return the result in the channel `FeedbackChannel : [][]CipherText`
 
 ## Services
 
-The default service work as described in this image :
-![Unlynx default service flow](https://s31.postimg.cc/5n7sz32bv/Unlynx_service.png)
+The default service work as described in this image : 
+![](https://s31.postimg.cc/piqxbtkpn/Unlynx_service.png)
 
 The default service starts with a querier who wants to retrieve some aggregate information about sensitive data stored by multiple data providers (DPs).
 The query is sent to a chosen server that broadcasts it to the other servers in the collective authority (CA). Then, the servers broadcast the request to all DPs that respond with the requested data in encrypted form. 
