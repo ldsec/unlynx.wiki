@@ -11,7 +11,8 @@ UnLynx can be split in different running instances. The _**protocols**_ specify 
 
 As told above, the protocols permit to modify encrypted data and enable a full query for the services describe below.
 
-Below the encrypted elements are called `ciphertexts`, and data providers `DP`
+Below the encrypted elements are called `ciphertexts`
+
 For each different protocol a test is created (mostly for unit testing) that offers a small overview on how each block operates and ensures that the code executes as expected. Each instance can be directly run either by using an IDE ([IntelliJ IDEA](https://www.jetbrains.com/idea/)) or executing `go test`.
 
 ### Add/remove a server
@@ -80,6 +81,8 @@ The protocol return the result in the channel `FeedbackChannel` (in the form of 
 
 The default service work as described in this image :
 ![Unlynx default service flow](https://s31.postimg.cc/5n7sz32bv/Unlynx_service.png)
+
+The default service starts with a querier who wants to retrieve some aggregate information about sensitive data stored by multiple data providers (DPs). The query is sent to a chosen server that broadcasts it to the other servers in the collective authority (CA). Then, the servers broadcast the request to all DPs that respond with the requested  data in encrypted form. These data are securely and privately processed by the servers (throught the differents protocol describe above), before the query result is sent to the querier, who is then able decrypt the final result.
 
 Similarly to the protocols, our service (call default) comes with a set of test functions that offer the possibility to run this secure sharing tool under specific testing scenarios. These can be carried out either by using and IDE or executing `go test`.
 
