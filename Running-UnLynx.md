@@ -7,7 +7,7 @@ UnLynx can be split in different running instances. The _**protocols**_ specify 
 * `VPARALLELIZE`   - `VPARALLELIZE` allows to choose the level of parallelization in the vector computations (>=1).
 * `DIFFPRI`        - `DIFFPRI` enables the DRO protocol (Distributed Results Obfuscation).
 
-For more information on how each of these instances please refer to https://github.com/dedis/cothority_template
+For more information on how each of these instances please refer to [cothority_template](https://github.com/dedis/cothority_template) 
 
 ## Protocols
 
