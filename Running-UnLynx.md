@@ -42,7 +42,7 @@ Output parameters:
  * `FeedbackChannel : map[GroupingKey]FilteredResponse` - the list of collectively aggregated ciphertexts 
 
 ### Deterministic tagging
-The distributed deterministic tagging protocol deterministically tags ciphertexts. In other words, the probabilistic ciphertexts are converted to a deterministic tag (identifier). To do this each cothority server (node) removes their secret contribution and homomorphically multiplies the ciphertexts with an ephemeral secret. 
+The distributed deterministic tagging protocol deterministically tags ciphertexts. In other words, the probabilistic ciphertexts are converted to a deterministic tag (identifier). To do this each cothority server (node) removes its secret contribution and homomorphically multiplies the ciphertexts with an ephemeral secret. 
 This protocol operates in a circuit between the servers: the data is sent sequentially through this circuit and each server applies its transformation.
 
 Input parameters:
@@ -53,7 +53,7 @@ Output parameters:
  * `FeedbackChannel : []DeterministCipherText` - the list of deterministic ciphertexts (tags) 
 
 ### Key switching
-The key switching protocol switches a ciphertext encrypted under a specific key to another ciphertext encrypted under another key. To do this each cothority server (node) removes their secret contribution and homomorphically adds the ciphertexts with a new secret contribution containing the new key. This protocol operates in a circuit between the servers: the data is sent sequentially through this circuit and each server applies its transformation.
+The key switching protocol switches a ciphertext encrypted under a specific key to another ciphertext encrypted under another key. To do this each cothority server (node) removes its secret contribution and homomorphically adds the ciphertexts with a new secret contribution containing the new key. This protocol operates in a circuit between the servers: the data is sent sequentially through this circuit and each server applies its transformation.
 
 Input parameters:
  * `TargetOfSwitch : []CipherText` - data to key switch
