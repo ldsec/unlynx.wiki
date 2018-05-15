@@ -78,9 +78,11 @@ The UnLynx service works as described in this image :
 
 ![](https://s31.postimg.cc/piqxbtkpn/Unlynx_service.png)
 
-The UnLynx service starts with a querier who wants to retrieve some aggregate information about sensitive data stored by multiple data providers (DPs). The query is sent to a chosen server that broadcasts it to the other servers in the collective authority (CA). Then, the servers broadcast the request to all DPs that respond with the requested data in encrypted form. These data are securely and privately processed by the servers (through the different protocols describe above), before the query result is sent to the querier, who is then able to decrypt the final result.
+The UnLynx service was built with the intention of supporting the sharing of sensitive data in a secure and private way. Our solution starts with a query sent to UnLynx and then broadcast to a number of different data providers. Each of these will respond with homomorphically encrypted data. This information will be encrypted under a collective key (collectively built by the conodes) and then shuffled, thus, preventing any entity from linking back the responses to their respective owners. UnLynx will deterministically compute tags on some of the response fields and then use them to aggregate the remaining sensitive data. The final results are sent back to the querier.
 
 This service comes with a set of test functions that offer the possibility to run this secure sharing tool under specific testing scenarios. These can be carried out either by using an IDE or executing `go test`.
+
+Check the service (`github.com/lca1/unlynx/services/`) for more details.
 
 ## Simulations
 
