@@ -36,7 +36,7 @@ Input parameters:
  * `SimpleData : []CipherText` - data to be collectively aggregated (simpler format)
  * `Proofs : bool` - set to true in order to compute proofs and publish them
 
-You can run the protocol by filling either the `SimpleData` or `GroupedData` (but not both, otherwise the protocol will throw an error). 
+You can run the protocol by filling either the `SimpleData` or `GroupedData` (**but not both**, otherwise the protocol will throw an error). 
 
 Output parameters:
  * `FeedbackChannel : map[GroupingKey]FilteredResponse` - the list of collectively aggregated ciphertexts 
