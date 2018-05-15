@@ -42,8 +42,8 @@ Output parameters:
  * `FeedbackChannel : map[GroupingKey]FilteredResponse` - the list of collectively aggregated ciphertexts 
 
 ### Deterministic tagging
-The distributed deterministic tagging protocol deterministically tags ciphertexts. In other words, the probabilistic ciphertexts are converted to a deterministic tag (identifier). To do this each cothority server (node) removes their secret contribution and homomorphically multiplies the ciphertexts with a ephemeral secret. 
-This operates in a circuit between the servers: the data is sent sequentially through this circuit and each server applies its transformation.
+The distributed deterministic tagging protocol deterministically tags ciphertexts. In other words, the probabilistic ciphertexts are converted to a deterministic tag (identifier). To do this each cothority server (node) removes their secret contribution and homomorphically multiplies the ciphertexts with an ephemeral secret. 
+This protocol operates in a circuit between the servers: the data is sent sequentially through this circuit and each server applies its transformation.
 
 Input parameters:
  * `TargetOfSwitch : []CipherText` - data to deterministically tag
@@ -53,7 +53,7 @@ Output parameters:
  * `FeedbackChannel : []DeterministCipherText` - the list of deterministic ciphertexts (tags) 
 
 ### Key switching
-The key switching protocol switches a ciphertext encrypted under a specific key to another ciphertext encrypted under another key. To do this each cothority server (node) removes their secret contribution and homomorphically adds the ciphertexts with a new secret contribution containing the new key. This operates in a circuit between the servers: the data is sent sequentially through this circuit and each server applies its transformation.
+The key switching protocol switches a ciphertext encrypted under a specific key to another ciphertext encrypted under another key. To do this each cothority server (node) removes their secret contribution and homomorphically adds the ciphertexts with a new secret contribution containing the new key. This protocol operates in a circuit between the servers: the data is sent sequentially through this circuit and each server applies its transformation.
 
 Input parameters:
  * `TargetOfSwitch : []CipherText` - data to key switch
@@ -84,7 +84,7 @@ The UnLynx service was built with the intention of supporting the sharing of sen
 
 This service comes with a set of test functions that offer the possibility to run this secure sharing tool under specific testing scenarios. These can be carried out either by using an IDE or executing `go test`.
 
-Check the service (`github.com/lca1/unlynx/services/`) for more details.
+Check the service (`github.com/lca1/unlynx/services/`) and the [paper](https://infoscience.epfl.ch/record/229308?ln=en) for more details.
 
 ## Simulations
 
