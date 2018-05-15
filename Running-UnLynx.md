@@ -9,15 +9,13 @@ UnLynx can be split in different running instances. The _**protocols**_ specify 
 
 ## Protocols
 
-As told above, the protocols permit to modify encrypted data and enable a full query for the services describe below.
-
-Below the encrypted elements are called `ciphertexts`
+As told above, the _**protocols**_ are independent parts that permit to modify (shuffle, tagging, switch key ...) encrypted data without needed to decrypt it.
 
 For each different protocol a test is created (mostly for unit testing) that offers a small overview on how each block operates and ensures that the code executes as expected. Each instance can be directly run either by using an IDE ([IntelliJ IDEA](https://www.jetbrains.com/idea/)) or executing `go test`.
 
 ### Add/remove a server
-`addrm_server_protocol.go` allows to remove/add a server contribution to the encryption of ciphertexts.
-Unlynx permits to add more servers to the collective aggregation. This protocol permit to do this reencryption.
+`addrm_server_protocol.go` allows **to remove/add a server contribution to the encryption of ciphertexts**.
+UnLynx permits to add or remove servers to the collective aggregation. This protocol permit to do reencryption of old encrypted data without to decrypt it.
 It takes as parameters:
  * `TargetOfTransformation : []CipherText`, the list of elements to adapt
  * `KeyToRm : kyber.Scalar`, the added / removed server private key
@@ -27,22 +25,22 @@ It takes as parameters:
 The protocol return the result in the channel `FeedbackChannel : []CipherText`
 
 ### Collective aggregation
-The collective aggregation protocol permits the cothority to collectively aggregate the local results of a query of all the servers.
-It uses the tree structure of the cothority.  The root sends down an aggregation trigger message. The leafs respond with their local result and other nodes aggregate what they receive before forwarding the aggregation result up the tree until the root can produce the final result.
+The collective aggregation protocol permits the collective authority to **aggregate the local results of a query of all the servers to one**.
+It uses the tree structure of the CA. The root sends down an aggregation trigger message. The leafs respond with their local result and other nodes aggregate what they receive before forwarding the aggregation result up the tree until the root can produce the final result.
 
 It takes as parameters:
  * `GroupedData : map[GroupingKey]FilteredResponse`, data to regroup
  * `SimpleData : []CipherText`, data to regroup (simpler format)
  * `Proofs : bool`, set to true in order to calculate proofs of the protocol operations and publish them.
 
-You can note that there is to possible input for the data to aggregate. When running the protocol, put your data as of the two parameters, but not both (otherwise the protocol will throw an error).
+You can note that there is 2 possibles inputs for the data to aggregate. When running the protocol, put your data in of the two parameters, but not both (otherwise the protocol will throw an error and not execute).
 
 The protocol return the result in the channel `FeedbackChannel : map[GroupingKey]FilteredResponse`
 
 ### Deterministic tagging
 The distributed deterministic tagging protocol permits to add a deterministic tag to ciphertexts
-The El-Gamal encrypted elements should be encrypted by the collective public key of the cothority.
-In that case, each cothority server (node) can remove his secret contribution and homomorphically multiply the ciphertext to participate in the tag creation.
+The data should be encrypted by the collective public key of the CA.
+In that case, each server of the CA (node) can remove his secret contribution and homomorphically multiply the ciphertext to participate in the tag creation.
 This is done by creating a circuit between the servers. The data is sent through this circuit and each server applies its transformation on it and forwards it to the next node in the circuit until it comes back to the server who started the protocol.
 
 It takes as parameters:
@@ -52,9 +50,9 @@ It takes as parameters:
 The protocol return the result in the channel `FeedbackChannel : []DeterministCipherText`
 
 ### Key switching
-The key switching protocol permits to switch a ciphertext encrypted under a specific key by using an El-Gamal encryption (probabilistic) to a ciphertext encrypted under another key.
-The ciphertexts should be encrypted by the collective public key of the cothority.
-In that case, each cothority server (node) can remove his El-Gamal secret contribution and add a new secret contribution containing the new key. By doing that the ciphertext is never decrypted.
+The key switching protocol permits to switch a ciphertext encrypted under a specific key by using an El-Gamal encryption (probabilistic) to a ciphertext encrypted under another key (exemple: the querier key).
+The data should be encrypted by the collective public key of the CA.
+In that case, each server of the CA (node) can remove his secret contribution and add a new secret contribution containing the new key. By doing that the ciphertext is never decrypted.
 This is done by creating a circuit between the servers. The data is sent through this circuit and each server applies its transformation on the ciphertext and forwards it to the next node in the circuit until it comes back to the server who started the protocol.
 
 It takes as parameters:
@@ -66,8 +64,8 @@ The protocol return the result in the channel `FeedbackChannel : []CipherText`
 
 ### Shuffling
 The shuffling protocol permits to rerandomize and shuffle a list of ciphertexts.
-The given data should be encrypted by the collective public key of the cothority.
-In that case, each cothority server (node) can homomorphically rerandomize and shuffle the ciphertexts. This is done by creating a circuit between the servers.
+The given data should be encrypted by the collective public key of the CA.
+In that case, each server of the CA (node) can homomorphically rerandomize and shuffle the ciphertexts. This is done by creating a circuit between the servers.
 The data is sent through this circuit and each server applies its transformation on it and forwards it to the next node in the circuit until it comes back to the server who started the protocol.
 
 It takes as parameters:
