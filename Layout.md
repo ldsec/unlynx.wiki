@@ -12,8 +12,8 @@ UnLynx is divided in different folders that organize source code by categories.
     ├── protocols            # Contains all the building blocks
         ├──  utils
     ├── services             # Contains services (aggregation of building blocks)
-        ├──  api             # Client-side
-        ├──  service         # Server-side
+        ├──  api.go          # Client-side
+        ├──  service.go      # Server-side
     ├── simul                # Code for simulating UnLynx in different environments
         ├──  platform        # Simulation guidelines for different platforms
         ├──  runfiles        # .toml files that allow setting up different simulations
