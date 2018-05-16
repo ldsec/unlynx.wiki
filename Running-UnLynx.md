@@ -13,7 +13,7 @@ For more information on how to run a protocol/service/simulation/app please refe
 
 **Note**: We denote as `ciphertexts` the encrypted messages. Each protocol instance is run at every conode.
 
-For each different protocol a test is created (mostly for unit testing) that offers a small overview on how each block operates and ensures that the code executes as expected. Each instance can be directly run either by using an IDE (e.g., [IntelliJ IDEA](https://www.jetbrains.com/idea/)) or executing `go test`.
+For each protocol, we provide a test (mostly for unit testing) that offers a small overview on how each block operates and ensures that the code executes as expected. Each instance can be directly ran either by using an IDE (e.g., [IntelliJ IDEA](https://www.jetbrains.com/idea/)) or executing `go test`.
 
 ### Add/remove a server
 `addrm_server_protocol.go` removes/adds a conode from the collective authority. In other words, it removes/adds a server's contribution from the original ciphertexts.
