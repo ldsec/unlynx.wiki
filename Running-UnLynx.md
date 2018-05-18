@@ -74,6 +74,14 @@ Input parameters:
 Output parameters:
  * `FeedbackChannel : [][]CipherText` - the list of shuffled ciphertexts
 
+### Distributed Results Obfuscation (DRO)
+
+The distruted results obfuscation is a special use of the shuffling protocol
+that is specially defined for adding random noise values and ensure differential
+privacy.
+
+The input and output are the same as the shuffling protocol.
+
 ## Services
 
 The UnLynx service works as described in this image : 
