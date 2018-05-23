@@ -57,7 +57,7 @@ The key switching protocol switches a ciphertext encrypted under a specific key 
 
 Input parameters:
  * `TargetOfSwitch : []CipherText` - data to key switch
- * `TargetPublicKey : kyber.Point` - public key of the querier
+ * `TargetPublicKey : kyber.Point` - public key to switch to
  * `Proofs : bool` - set to true in order to compute proofs and publish them
 
 Output parameters:
