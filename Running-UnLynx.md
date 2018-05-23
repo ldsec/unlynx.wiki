@@ -20,7 +20,7 @@ The addrm_server protocol removes/adds a conode from the collective authority. I
 
 Input parameters:
  * `TargetOfTransformation : []CipherText` - the list of ciphertexts to reencrypt
- * `KeyToRm : kyber.Scalar` - the server private key to be added/removed
+ * `KeyToRm : kyber.Scalar` - the server's private key to be added/removed
  * `Add : bool` - set to true to add, false to remove the conode server
  * `Proofs : bool` - set to true in order to compute proofs and publish them
 
