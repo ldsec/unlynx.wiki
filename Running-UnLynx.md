@@ -88,7 +88,6 @@ The UnLynx service works as described in this image :
 
 ![Unlynx service](https://s31.postimg.cc/bjxy3rqvv/Unlynx_service.png)
 
-**_[TODO] make the steps' names match with the protocols' names._**
 The UnLynx service was built with the intention of supporting the sharing of sensitive data in a secure and private way. Our solution starts with a query sent to UnLynx and then broadcast to a number of different data providers. Each of these will respond with homomorphically encrypted data. This information will be encrypted under a collective key (collectively built by the conodes) and then shuffled, thus, preventing any entity from linking back the responses to their respective owners. UnLynx will deterministically compute tags on some of the response fields and then use them to aggregate the remaining sensitive data. The final results are sent back to the querier.
 
 This service comes with a set of test functions that offer the possibility to run this secure sharing tool under specific testing scenarios. These can be carried out either by using an IDE or executing `go test`.
