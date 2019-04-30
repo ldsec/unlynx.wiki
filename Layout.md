@@ -5,10 +5,13 @@ UnLynx is divided in different folders that organize source code by categories.
 ### Folder structure
 
     .
-    ├── app                  # App files to allow the deployment of UnLynx
+    ├── app                  # Deployment of an executable
+    ├── data                 # Fake data generation
+    ├── deployment           # Dockerfiles
     ├── lib                  # Tools and utilities for protocols, services and apps
-        ├──  proofs          # Proofs building and verifying tools
-        ├──  store
+        ├──  add_rm          # Utilities for each protocol
+        ├──  aggregation     
+        ├──  ...             
     ├── protocols            # Contains all the building blocks
         ├──  utils
     ├── services             # Contains services (aggregation of building blocks)
