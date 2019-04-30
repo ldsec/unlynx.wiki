@@ -112,7 +112,6 @@ Each application defines a set of APIs and deployment steps to install UnLynx in
 **2.** Copy the executable and example data files (`lca1/unlynx/data/unlynx_test_data.txt`) to each server
 
 > NOTE. To generate random data just have a look at: 
->      lca1/unlynx/data/handle_data.go
 >      lca1/unlynx/data/handle_data_test.go
 
 **3.** For each server run a "server setup" and follow the installation guide
