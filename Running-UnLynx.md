@@ -105,23 +105,22 @@ go build
 
 Each application defines a set of APIs and deployment steps to install UnLynx in multiple conodes. This can either be done locally (for testing purposes), or **in any other set of machines**, if they are able to communicate among each other.
 
-**1.** Depending on the architecture of the linux servers being used (default is amd64) execute:
-```bash
-./compileLinux.sh
-```
-**2.** Copy the executable and example data files (`lca1/unlynx/data/unlynx_test_data.txt`) to each server
+**1.** Depending on the architecture of the machine compile the code accordingly for example check `lca1/unlynx/app/compileLinux.sh` or `lca1/unlynx/app/compileMac.sh` on how to do it.
+
+**2.** Copy the compiled executable and example data files (`lca1/unlynx/data/unlynx_test_data.txt`) to each server
 
 > NOTE. To generate random data just have a look at: 
+>
 >      lca1/unlynx/data/handle_data_test.go
 
-**3.** For each server run a "server setup" and follow the installation guide
+**3.** For each server run a "server setup" command and follow the installation guide
 ```bash
 ./unlynx server setup
 ```
 
 **4.** Create in your client machine (the one that will act as your client) 
-   a group.toml and append the content of all the public.toml files 
-   created during each setup.
+   a `group.toml` file and append the content of all the `public.toml` files 
+   created during each setup command.
 
 **5.** Start each UnLynx conode
 ```bash
