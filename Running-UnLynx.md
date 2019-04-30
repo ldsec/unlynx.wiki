@@ -12,19 +12,7 @@ For more information on how to run a protocol/service/simulation/app please refe
 
 **Note**: We denote as `ciphertexts` the encrypted messages. Each protocol instance is run at every conode.
 
-For each protocol, we provide a test (mostly for unit testing) that offers a small overview on how each block operates and ensures that the code executes as expected. Each instance can be directly ran either by using an IDE (e.g., [IntelliJ IDEA](https://www.jetbrains.com/idea/)) or executing `go test`.
-
-### Add/remove a server
-The addrm_server protocol removes/adds a conode from the collective authority. In other words, it removes/adds a server's _contribution_ from the original ciphertexts.
-
-Input parameters:
- * `TargetOfTransformation : []CipherText` - the list of ciphertexts to reencrypt
- * `KeyToRm : kyber.Scalar` - the server's private key to be added/removed
- * `Add : bool` - set to true to add, false to remove the conode server
- * `Proofs : bool` - set to true in order to compute proofs and publish them
-
-Output parameters:
- * `FeedbackChannel : []CipherText` - the list of reencrypted ciphertexts 
+For each protocol, we provide a test (mostly for unit testing) that offers a small overview on how each block operates and ensures that the code executes as expected. Each instance can be directly ran either by using an IDE (e.g., [IntelliJ IDEA](https://www.jetbrains.com/idea/)) or executing `go test`. 
 
 ### Collective aggregation
 The collective aggregation protocol collectively aggregates the local results of a query from all the servers.
