@@ -97,26 +97,23 @@ To ease out the task of parsing the time measurements you can simply run `github
 
 ### Localhost
 ```bash
-cd $GOPATH/src/lca1/unlynx/simul
+cd <path_to_code_source>/lca1/unlynx/simul
 go build		
 ./simul runfiles/unlynx.toml
 ```
 ## Applications
 
-Each application defines a set of APIs and deployment steps to install UnLynx in multiple conodes. This can either be done locally (for testing purposes) by simply executing `test.sh`, or **in any other set of machines**, if they are able to communicate among each other.
+Each application defines a set of APIs and deployment steps to install UnLynx in multiple conodes. This can either be done locally (for testing purposes), or **in any other set of machines**, if they are able to communicate among each other.
 
 **1.** Depending on the architecture of the linux servers being used (default is amd64) execute:
 ```bash
 ./compileLinux.sh
 ```
-**2.** Copy the executable and example data files to each server
-```bash
-scp $GOPATH/github.com/lca1/unlynx/app/default/unlynx .
-scp $GOPATH/github.com/lca1/unlynx/app/default/unlynx_test_data.txt .
-```
+**2.** Copy the executable and example data files (`lca1/unlynx/data/unlynx_test_data.txt`) to each server
+
 > NOTE. To generate random data just have a look at: 
->             
->      github.com/lca1/unlynx/services/data/handle_data_test.go
+>      lca1/unlynx/data/handle_data.go
+>      lca1/unlynx/data/handle_data_test.go
 
 **3.** For each server run a "server setup" and follow the installation guide
 ```bash
