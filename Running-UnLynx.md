@@ -1,6 +1,6 @@
 # Running UnLynx
 
-UnLynx can be split in different running instances. The _**protocols**_ specify individual elements/building blocks that compose our software tool and can be tested independently. The _**services**_ are the assembly of the different protocols into something that can provide different functionalities. The _**simulations**_ enable the simulation of each of our services or protocols under specific settings. Finally, the _**applications**_ use a real deployment of UnLynx to design a set of APIs than can be made available to potential users. There are 4 global parameters in `github.com/lca1/unlynx/lib/constants.go` that can be set before executing any of these instances.
+UnLynx can be split in different running instances. The _**protocols**_ specify individual elements/building blocks that compose our software tool and can be tested independently. The _**services**_ are the assembly of the different protocols into something that can provide different functionalities. The _**simulations**_ enable the simulation of each of our services or protocols under specific settings. Finally, the _**applications**_ use a real deployment of UnLynx to design a set of APIs than can be made available to potential users. There are 4 global parameters in `github.com/ldsec/unlynx/lib/constants.go` that can be set before executing any of these instances.
 
 * `TIME`           - `TIME` is true if we want to measure the time of computations.
 * `VPARALLELIZE`   - `VPARALLELIZE` allows to choose the level of parallelization in the vector computations (>=1).
@@ -79,25 +79,25 @@ The UnLynx service was built with the intention of supporting the sharing of sen
 
 This service comes with a set of test functions that offer the possibility to run this secure sharing tool under specific testing scenarios. These can be carried out either by using an IDE or executing `go test`.
 
-Check the service (`github.com/lca1/unlynx/services/`) and the [paper](https://infoscience.epfl.ch/record/229308?ln=en) for more details.
+Check the service (`github.com/ldsec/unlynx/services/`) and the [paper](https://infoscience.epfl.ch/record/229308?ln=en) for more details.
 
 ## Simulations
 
 We can run UnLynx simulations in three different platforms: localhost (local machine), in [deterlab](https://www.isi.deterlab.net/index.php3) (a state-of-the-art scientific computing facility) and [ICCluster](http://install.iccluster.epfl.ch/Portal/) (an infrastructure that offers computing and storage services to EPFL researchers). Here we show how to run the simulations in your local machine.
 
-For each simulation we have to specify its configuration parameters using the correspondent _.toml_ file. Check `github.com/lca1/unlynx/simul/runfiles` for examples. 
+For each simulation we have to specify its configuration parameters using the correspondent _.toml_ file. Check `github.com/ldsec/unlynx/simul/runfiles` for examples. 
 
 > e.g., the file _shuffling.toml_ allows the configuration of different simulation setting(s) for the shuffling protocol. 
 
-If `TIME` is enabled you can check the time measurements for the computation by looking at the correspondent _.csv_ file in `github.com/lca1/unlynx/simul/test_data`.
+If `TIME` is enabled you can check the time measurements for the computation by looking at the correspondent _.csv_ file in `github.com/ldsec/unlynx/simul/test_data`.
 
 > e.g., the file _shuffling.csv_ stores all the time measurements taken during the execution of a shuffling simulation. 
 
-To ease out the task of parsing the time measurements you can simply run `github.com/lca1/unlynx/simul/test_data/time_data/parse_time_data_test.go` after setting up the constants `filename_read`, `filename_write`, `filename_toml`.
+To ease out the task of parsing the time measurements you can simply run `github.com/ldsec/unlynx/simul/test_data/time_data/parse_time_data_test.go` after setting up the constants `filename_read`, `filename_write`, `filename_toml`.
 
 ### Localhost
 ```bash
-cd <path_to_code_source>/lca1/unlynx/simul
+cd <path_to_code_source>/ldsec/unlynx/simul
 go build		
 ./simul runfiles/unlynx.toml
 ```
@@ -105,13 +105,13 @@ go build
 
 Each application defines a set of APIs and deployment steps to install UnLynx in multiple conodes. This can either be done locally (for testing purposes), or **in any other set of machines**, if they are able to communicate among each other.
 
-**1.** Depending on the architecture of the machine compile the code accordingly for example check `lca1/unlynx/app/compileLinux.sh` or `lca1/unlynx/app/compileMac.sh` on how to do it.
+**1.** Depending on the architecture of the machine compile the code accordingly for example check `ldsec/unlynx/app/compileLinux.sh` or `ldsec/unlynx/app/compileMac.sh` on how to do it.
 
-**2.** Copy the compiled executable and example data files (`lca1/unlynx/data/unlynx_test_data.txt`) to each server
+**2.** Copy the compiled executable and example data files (`ldsec/unlynx/data/unlynx_test_data.txt`) to each server
 
 > NOTE. To generate random data just have a look at: 
 >
->      lca1/unlynx/data/handle_data_test.go
+>      ldsec/unlynx/data/handle_data_test.go
 
 **3.** For each server run a "server setup" command and follow the installation guide
 ```bash
