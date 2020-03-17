@@ -2,6 +2,7 @@
 
 UnLynx can be split in different running instances. The _**protocols**_ specify individual elements/building blocks that compose our software tool and can be tested independently. The _**services**_ are the assembly of the different protocols into something that can provide different functionalities. The _**simulations**_ enable the simulation of each of our services or protocols under specific settings. Finally, the _**applications**_ use a real deployment of UnLynx to design a set of APIs than can be made available to potential users. There are 4 global parameters in `github.com/ldsec/unlynx/lib/constants.go` that can be set before executing any of these instances.
 
+* `TIMEOUT`        - `TIMEOUT` stores the timeout for node communication (can be changed by setting the `MEDCO_TIMEOUT` environment varible. 
 * `TIME`           - `TIME` is true if we want to measure the time of computations.
 * `VPARALLELIZE`   - `VPARALLELIZE` allows to choose the level of parallelization in the vector computations (>=1).
 * `DIFFPRI`        - `DIFFPRI` enables the DRO protocol (Distributed Results Obfuscation).
